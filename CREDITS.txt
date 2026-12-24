@@ -1,0 +1,9 @@
+Window, room, drawing and all pictures of them: drawn by this page (src/). The kowhai panel is our own design, not a panel Stained Glass Hamilton has made.
+three.js 0.187 - MIT licence
+Fonts: Forum, Karla - SIL Open Font License (Google Fonts)
+m/boards.webp: wood grain made from "Oak Veneer 01", Poly Haven, CC0
+
+Files from the older version that the page no longer uses:
+Photos: free Unsplash License (https://unsplash.com/license)
+img/wall.jpg @hypernature  img/green.jpg @kasiade  img/diamonds.jpg @shanehoving  img/door.jpg @tanyabarrow  img/shadow.jpg @thethinblackframe  img/entry.jpg @anwaltzzz  img/shards.jpg @adrienolichon  and their phone crops (-m.webp)
+Lenis 1.3.32 - MIT licence

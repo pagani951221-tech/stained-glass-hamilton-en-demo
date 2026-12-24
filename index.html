@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stained Glass Hamilton, Whangamata · Unofficial concept</title>
+<meta name="description" content="Unofficial website concept for Stained Glass Hamilton Ltd: traditional leadlight, stained glass overlay, repairs and double glazing for Waikato and the Bay of Plenty.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#D9D6DE">
+<meta name="color-scheme" content="only light">
+<script>if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('live')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V13a12 12 0 0 1 24 0v17z' fill='%232B2934'/%3E%3Cpath d='M7 27V14a9 9 0 0 1 8-9v22z' fill='%233E9EDB'/%3E%3Cpath d='M17 5a9 9 0 0 1 8 9v3h-8z' fill='%23F2A60C'/%3E%3Cpath d='M17 19h8v8h-8z' fill='%230E8A84'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>setTimeout(()=>{const f=document.getElementById('gf');if(f&&!f.sheet){const n=f.cloneNode();n.media='print';n.onload=()=>n.media='all';f.replaceWith(n)}},1200)</script><link id="gf" href="https://fonts.googleapis.com/css2?family=Forum&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sun.webp" media="(min-aspect-ratio:95/100)" fetchpriority="high">
+<link rel="preload" as="image" href="img/sun-tall.webp" media="(max-aspect-ratio:9499/10000)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=2r6u">
+<noscript><style>.pick{display:none}.ways{display:block}.ways p{opacity:1!important;visibility:visible!important;margin-bottom:1em}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#methods">Skip the window</a>
+<header>
+  <a class="brand" href="#top">Stained Glass Hamilton<small class="uc">Unofficial concept</small></a>
+  <nav aria-label="Main"><a href="#methods">Leadlight or overlay</a><a href="#people">Dave and Debbie</a><a class="btn" href="#plan">Plan a panel</a></nav>
+</header>
+
+<main>
+<!-- one window that stays in place while the page moves past it -->
+<div class="world" id="top">
+  <div class="view">
+    <picture class="poster"><source media="(max-aspect-ratio:9499/10000)" srcset="img/sun-tall.webp"><img src="img/sun.webp" alt="" width="1980" height="1100" fetchpriority="high"></picture>
+    <canvas id="win" role="img" aria-label="A tall leadlight window with a branch of yellow kowhai flowers. The sun stands behind it and throws its colours across the floor. Drag to move the sun."></canvas>
+    <div class="hero">
+      <h1>Stained glass <span>and leadlights</span></h1>
+      <p class="sub">Made in Whangamata and fitted in Hamilton, Waikato and the Bay of Plenty.</p>
+      <div class="act">
+        <button type="button" id="eve" aria-pressed="false">Evening sun</button><button type="button" id="swap" class="two">Change a pane</button>
+        <label class="sr">Move the sun sideways <input id="sun" type="range" min="-60" max="40" value="0"></label>
+      </div>
+      <p class="hint">Drag the sun, or tap a pane.</p>
+    </div>
+    <div class="tray" id="tray" role="group" aria-label="Glass for the marked pane" hidden>
+      <p id="tname" aria-live="polite">Choose a glass</p>
+      <div id="sheets"></div>
+      <div class="ends"><button type="button" id="prev" aria-label="Previous pane">&#8592;</button><button type="button" id="next" aria-label="Next pane">&#8594;</button><button type="button" id="shut">Done</button></div>
+    </div>
+    <ol class="caps">
+      <li><picture><source media="(max-aspect-ratio:9499/10000)" srcset="img/s1-tall.webp"><img src="img/s1.webp" alt="The panel drawn on paper at full size, with a number on every piece" width="1980" height="1100" loading="lazy"></picture><div class="cap"><h2>Drawn</h2><p>The panel is drawn at full size first. Every line on the paper becomes a strip of lead.</p></div></li>
+      <li><picture><source media="(max-aspect-ratio:9499/10000)" srcset="img/s2-tall.webp"><img src="img/s2.webp" alt="Pieces of coloured glass landing on the drawing" width="1980" height="1100" loading="lazy"></picture><div class="cap"><h2>Cut</h2><p>Each colour is its own piece of glass, cut to shape and laid on its number.</p></div></li>
+      <li><picture><source media="(max-aspect-ratio:9499/10000)" srcset="img/s3-tall.webp"><img src="img/s3.webp" alt="Close view of a lead strip, shaped like an H, with blue glass on one side and yellow glass on the other" width="1980" height="1100" loading="lazy"></picture><div class="cap"><h2>Leaded</h2><p>The lead is shaped like an H. Glass slides into both sides, then the joints are soldered.</p></div></li>
+      <li><picture><source media="(max-aspect-ratio:9499/10000)" srcset="img/s4-tall.webp"><img src="img/s4.webp" alt="The panel standing between two clear sheets of glass" width="1980" height="1100" loading="lazy"></picture><div class="cap"><h2>Double glazed</h2><p>An old leadlight can be repaired, then sealed between two clear sheets for a new window.</p></div></li>
+      <li><picture><source media="(max-aspect-ratio:9499/10000)" srcset="img/s5-tall.webp"><img src="img/s5.webp" alt="Low sun through the window, its colours lying across the whole floor" width="1980" height="1100" loading="lazy"></picture><div class="cap"><h2>Late sun</h2><p>A window that faces west throws its colours right across the room in the evening.</p></div></li>
+    </ol>
+  </div>
+</div>
+
+<section class="methods" id="methods">
+  <div class="mx">
+    <h2>Leadlight or overlay</h2>
+    <div class="pick" role="group" aria-label="Show the panel as"><button type="button" data-m="a" aria-pressed="true">Leadlight</button><button type="button" data-m="b" aria-pressed="false">Overlay</button></div>
+    <div class="ways">
+      <p id="ma">Many pieces of glass, each its own colour and texture, held in H-shaped lead that is soldered on both sides. It suits timber and aluminium, and often works in double glazing, with some limits.</p>
+      <p id="mb">One full sheet that is never cut, with lead strip and coloured film bonded to it. It can be toughened or laminated safety glass, so it is the better choice for bathrooms, stairwells and entrances, and it takes fewer steps.</p>
+    </div>
+  </div>
+  <div class="same"><img id="ia" src="img/way-lead.webp" alt="Close view of the kowhai panel as a leadlight: rounded lead, soldered joints and rippled glass" width="1200" height="1200" loading="lazy"><img id="ib" src="img/way-over.webp" alt="The same view as an overlay: one flat sheet with film colours and thin lead strip" width="1200" height="1200" loading="lazy"></div>
+</section>
+
+<section class="where" aria-label="Where panels go">
+  <h2>Where panels go</h2>
+  <ul><li>Entrance doors</li><li>Sidelights</li><li>Internal doors</li><li>Feature windows</li><li>Fanlights</li><li>Bathrooms</li><li>Stairwells</li><li>Skylights</li><li>Mirrors</li></ul>
+  <p>In homes, businesses and places of worship, with timber, aluminium or uPVC joinery.</p>
+</section>
+
+<section class="plan" id="plan">
+  <form id="form" novalidate>
+    <h2>Plan a panel</h2>
+    <label>The job<select id="job"><option>A new panel</option><option>Repair an existing leadlight</option><option>Put an old leadlight into double glazing</option><option>Match a panel I already have</option></select></label>
+    <label>Where it goes<select id="place"><option>Entrance door</option><option>Sidelight</option><option>Internal door</option><option>Feature window</option><option>Fanlight</option><option>Bathroom</option><option>Stairwell</option><option>Skylight</option><option>Mirror</option></select></label>
+    <div class="mm"><label>Glass width, mm<input id="gw" type="number" inputmode="numeric" min="100" max="3000" value="270" aria-describedby="err"></label><label>Glass height, mm<input id="gh" type="number" inputmode="numeric" min="100" max="3000" value="1000" aria-describedby="err"></label></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Open this as an email</button>
+    <p class="fine" id="note" aria-live="polite">It opens in your own email app, addressed to sgohamilton@outlook.co.nz. Nothing is sent from this page.</p>
+  </form>
+  <figure><svg id="size" viewBox="0 0 1500 2250" role="img" aria-label="Your panel drawn to scale beside a door"></svg><figcaption id="scale"></figcaption></figure>
+</section>
+
+<section class="people" id="people">
+  <div>
+    <h2>Dave and Debbie White</h2>
+    <p>They set up Stained Glass Hamilton in 1998 and moved the workshop to Whangamata in 2020. Every week they are in and around Hamilton, meeting clients, picking up windows and fitting finished ones.</p>
+    <p><a href="https://www.google.com/maps/search/Stained+Glass+Hamilton+Whangamata" rel="noopener">5.0 from 13 Google reviews</a> <small>Read on Google Maps, 22 December 2026</small></p>
+  </div>
+  <div>
+    <h3>For the first visit</h3>
+    <p>Bring the place, a rough glass size and a budget, and the building plans if it is a new build. You can usually expect a sketch and an idea of the cost. The consultation and the design are normally free.</p>
+  </div>
+  <address>
+    <a class="tel" href="tel:+64274534550">0274 534 550</a>
+    <a href="mailto:sgohamilton@outlook.co.nz">sgohamilton@outlook.co.nz</a>
+    <a href="https://www.google.com/maps/search/140+Tirohanga+Drive+Whangamata" rel="noopener">140 Tirohanga Drive, Whangamata</a>
+    <span>By appointment.</span>
+  </address>
+</section>
+</main>
+
+<footer>
+  <p><strong>This is an unofficial design concept for Stained Glass Hamilton, not their website.</strong> Business details come from sgohamilton.co.nz and Google Maps. The kowhai window and its room are drawn by this page and are not a panel they have made.</p>
+  <p>Concept by <a href="https://heipisinging.com/en">heipisinging.com</a></p>
+</footer>
+<script src="page.js?v=2" defer></script><script src="scene.js?v=2" defer></script>
+</body>
+</html>

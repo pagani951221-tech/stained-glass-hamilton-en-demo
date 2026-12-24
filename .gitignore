@@ -1,0 +1,26 @@
+# only what the page loads is in this repository
+src/
+shots/
+core.css
+core.js
+cut.js
+glass.js
+img/cut-came.jpg
+img/cut-overlay.jpg
+img/diamonds-m.webp
+img/diamonds.jpg
+img/door-m.webp
+img/door.jpg
+img/entry.jpg
+img/green-m.webp
+img/green.jpg
+img/shadow.jpg
+img/shards.jpg
+img/wall-m.webp
+img/wall.jpg
+lenis.min.js
+perf.js
+site.js
+smooth.js
+viewer.js
+window.js
