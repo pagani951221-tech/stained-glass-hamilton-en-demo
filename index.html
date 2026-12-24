@@ -13,7 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>setTimeout(()=>{const f=document.getElementById('gf');if(f&&!f.sheet){const n=f.cloneNode();n.media='print';n.onload=()=>n.media='all';f.replaceWith(n)}},1200)</script><link id="gf" href="https://fonts.googleapis.com/css2?family=Forum&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/sun.webp" media="(min-aspect-ratio:95/100)" fetchpriority="high">
-<link rel="preload" as="image" href="img/sun-tall.webp" media="(max-aspect-ratio:9499/10000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/sun-mid.webp" media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/sun-short.webp" media="(min-aspect-ratio:545/1000) and (max-aspect-ratio:5749/10000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/sun-pix.webp" media="(min-aspect-ratio:512/1000) and (max-aspect-ratio:5449/10000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/sun-tall.webp" media="(max-aspect-ratio:5119/10000), (min-aspect-ratio:65/100) and (max-aspect-ratio:9499/10000)" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=2r6u">
 <noscript><style>.pick{display:none}.ways{display:block}.ways p{opacity:1!important;visibility:visible!important;margin-bottom:1em}</style></noscript>
 </head>
@@ -28,7 +31,7 @@
 <!-- one window that stays in place while the page moves past it -->
 <div class="world" id="top">
   <div class="view">
-    <picture class="poster"><source media="(max-aspect-ratio:9499/10000)" srcset="img/sun-tall.webp"><img src="img/sun.webp" alt="" width="1980" height="1100" fetchpriority="high"></picture>
+    <picture class="poster"><source media="(min-aspect-ratio:575/1000) and (max-aspect-ratio:649/1000)" srcset="img/sun-mid.webp"><source media="(min-aspect-ratio:545/1000) and (max-aspect-ratio:5749/10000)" srcset="img/sun-short.webp"><source media="(min-aspect-ratio:512/1000) and (max-aspect-ratio:5449/10000)" srcset="img/sun-pix.webp"><source media="(max-aspect-ratio:9499/10000)" srcset="img/sun-tall.webp"><img src="img/sun.webp" alt="" width="1980" height="1100" fetchpriority="high"></picture>
     <canvas id="win" role="img" aria-label="A tall leadlight window with a branch of yellow kowhai flowers. The sun stands behind it and throws its colours across the floor. Drag to move the sun."></canvas>
     <div class="hero">
       <h1>Stained glass <span>and leadlights</span></h1>
