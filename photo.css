@@ -34,6 +34,51 @@
 @media(max-aspect-ratio:1/1){.p1{--ih:max(100cqh,166.667cqw)}}
 @media(prefers-reduced-motion:reduce){.pw>.p1 .nm{animation:none}}
 
+/* three effects, only on pages with a wall (.wk) after the pictures. All of it follows the scroll with the browser's own scroll animations, so phones stay smooth.
+   No support for them, or reduced motion: the photo behind the wall is full-screen at once and the cards stand one after the other; nothing is lost.
+   1 the next section comes up over the last picture with a curved top   2 walk into the opening of a wall until the photo behind it fills the screen   3 cards that stack on each other
+   per site: --wall colour of the curve and of the wall's edge, --fl colour under the cards, --c/--w/--m card colour, words, mark, --cr corner */
+.photo .pv.up{height:calc(200vh + var(--n)*64vh);height:calc(200svh + var(--n)*64svh)}
+.wk,.sk{position:relative;z-index:6;background:var(--wall)}.photo .wk{padding:0}.sk{background:var(--fl)}
+.wk{margin-top:-100vh;margin-top:-100svh;view-timeline:--wk block}.sk{view-timeline:--sk block}
+.wka{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:34svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--wall);transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}.sk .wka{height:13svh;background:var(--fl)}
+.photo:has(.wk){overflow-x:clip}
+/* 60px more than the screen, below it: no gap when the phone hides its address bar */
+.wkp{position:sticky;top:0;height:calc(100svh + 60px);overflow:clip;--bw:max(100vw,177.78svh);--ar:.5625;--cx:.5;--cy:.5}
+.wki{position:absolute;inset:-7%;transform-origin:calc(50% + (var(--ox) - var(--cx))*var(--bw)) calc(57svh + 4px + (var(--oy) - var(--cy))*var(--bw)*var(--ar))}.wki img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+/* the wall is one drawing with a hole in it: 1600 x 900 (.wkL), upright 780 x 1328 (.wkP) */
+.wkw{display:none;position:absolute;left:calc(50% - var(--bw)*var(--cx));top:calc(50svh - var(--bw)*var(--ar)*var(--cy));width:var(--bw);height:calc(var(--bw)*var(--ar));transform-origin:calc(var(--ox)*100%) calc(var(--oy)*100%)}
+.wkw svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}.wkw img{position:absolute;max-width:none;object-fit:cover}
+.wkc{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px 40px;padding:clamp(14px,3svh,28px) var(--vg) calc(60px + clamp(14px,3svh,28px));background:var(--vb);color:var(--vk)}.photo .wkc h2{margin:0;font-size:clamp(32px,4.4vw,70px);line-height:1.05;color:inherit;text-wrap:balance}.wkc a{flex:none}
+.sk{--t:max(76px,9svh);padding:clamp(36px,6vw,90px) 0 0;color:var(--vk)}.photo .sk>h2{margin:0;padding:0 var(--vg);font-size:clamp(34px,5.2vw,84px);line-height:1.02;color:inherit}
+.sk ol{list-style:none;margin:0;padding:var(--t) var(--vg) 40px;view-timeline:--so block}
+.sk li{position:sticky;top:calc(var(--t) + var(--i)*10px);height:calc(100svh - var(--t) - 70px);margin:0;padding:0}.sk li+li{margin-top:28px}
+.skc{position:relative;height:100%;display:grid;grid-template:minmax(0,1fr)/5fr 7fr;overflow:hidden;border-radius:var(--cr,0px);background:var(--c);color:var(--w,var(--vk));transform-origin:50% 0}
+.skc picture{display:block;position:relative;min-width:0;min-height:0}.skc picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.skc>div{position:relative;display:flex;flex-direction:column;padding:clamp(18px,3vw,48px)}
+.skc{--fs:clamp(44px,6.4vw,108px)}.skc i{display:block;font-style:normal;font-size:var(--fs);line-height:1;color:var(--m,var(--vk))}.skc i svg{display:block;height:1em;width:auto}.photo .skc h3{margin:auto 0 0;font-size:var(--fs);line-height:1;color:inherit}.photo .skc p{margin:16px 0 0;font-size:clamp(1.13rem,1.5vw,1.45rem);line-height:1.5;max-width:23em;color:inherit;text-wrap:pretty}
+.skc::after{content:"";position:absolute;inset:0;background:#101412;opacity:0;pointer-events:none}
+@media(max-aspect-ratio:1/1){
+  .photo .pv.up{height:calc(200vh + var(--n)*70vh);height:calc(200svh + var(--n)*70svh)}.wka{height:22svh}.sk .wka{height:9svh}
+  .wkp{--bw:max(100vw,58.74svh);--ar:1.70257}
+  .wkc{display:block}.wkc a{margin-top:12px}.photo .wkc h2{font-size:clamp(30px,8.6vw,62px)}
+  .sk ol{padding-inline:14px}.skc{display:flex;flex-direction:column-reverse}.skc picture{flex:1}
+  .skc>div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;padding:16px 20px 22px}.skc{--fs:clamp(36px,10.4vw,76px)}.photo .skc h3{margin:0}.photo .skc p{grid-column:1/3;margin-top:8px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.skc{--fs:40px}.skc>div{display:grid;grid-template-columns:auto 1fr;align-content:end;align-items:center;gap:0 14px}.photo .skc h3{margin:0}.photo .skc p{grid-column:1/3;font-size:1rem;line-height:1.4;margin-top:6px}.photo .wkc h2{font-size:28px}}
+@supports(animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+  .wka{animation:wkarc linear both;animation-timeline:--wk;animation-range:entry 0% entry 100%}.sk .wka{animation-timeline:--sk}
+  .wk{--a:0%;--b:74%;--c1:68%;--c2:86%;height:250svh}.wkL{display:block}
+  .wkw{animation:wkwalk cubic-bezier(.5,.06,.85,.62) both,wkgone linear both;animation-timeline:--wk;animation-range:contain var(--a) contain var(--b)}
+  .wki{animation:wkroom var(--re,cubic-bezier(.4,.1,.8,.8)) both;animation-timeline:--wk;animation-range:contain var(--a) contain var(--b)}
+  .wkc{animation:wkcap linear both;animation-timeline:--wk;animation-range:contain var(--c1) contain var(--c2)}
+  .skc,.skc::after{animation:skback linear both;animation-timeline:--so;animation-range:contain calc(var(--i)*33.3% + 4%) contain calc(var(--i)*33.3% + 33%)}.skc::after{animation-name:skdim}.sk li:last-child>.skc,.sk li:last-child>.skc::after{animation:none}}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.wk{height:230svh}.wkL{display:none}.wkP{display:block}}}
+@keyframes wkarc{0%{transform:scaleY(0)}38%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes wkwalk{to{transform:scale(var(--kk))}}@keyframes wkroom{from{transform:scale(var(--rs,.88))}}@keyframes wkgone{to{visibility:hidden}}
+@keyframes wkcap{from{transform:translateY(101%);visibility:hidden}to{transform:none;visibility:visible}}
+@keyframes skback{to{transform:scale(.94)}}@keyframes skdim{to{opacity:.3}}
+.wk{--ox:0.5000;--oy:0.5089;--kk:5.1;--rs:0.9}@media(max-aspect-ratio:1/1){.wk{--ox:0.5000;--oy:0.4488;--kk:5.64;--rs:0.9}}
+
 /* ── Stained Glass Hamilton: photos */
 body{--vb:#fff;--vk:var(--ink);--vg:var(--pad)}
 .photo header{position:absolute;inset:44px 0 auto;background:none;color:var(--hk)}.photo header::before{display:none}.photo .brand .uc{color:inherit}
@@ -60,3 +105,16 @@ body{--vb:#fff;--vk:var(--ink);--vg:var(--pad)}
 @media(max-height:520px) and (min-aspect-ratio:1/1){.p1{--ht:60px}}
 /* leadlight and overlay side by side, one real window */
 .ways{gap:0;margin-top:26px}.ways p,.ways h3{grid-area:auto}.photo .methods p{opacity:1!important;visibility:visible!important}.ways h3{margin:22px 0 8px;font-size:1.25em}.photo .same img{height:auto}
+/* the wall and the cards */
+.photo{--wall:#D9D6DE;--fl:#E9E7EC}
+.sk h2,.skc h3,.wkc h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}
+/* each card is a leaded panel: words, a strip of coloured pieces, the picture, with lead between them */
+.skc{--c:#24212F;--w:var(--ink);--m:#4E3F9A;padding:8px;gap:8px;grid-template-columns:5fr 54px 7fr;--d:180deg;--l:8px}
+.skc>div{background:#E4E1EA linear-gradient(118deg,#fff,#EFEDF3 36%,#FAF9FC 52%,#E4E1EA)}.skc picture{order:3}
+.skc::before{content:"";order:2;background:linear-gradient(var(--d),transparent 24%,#24212F 0 calc(24% + var(--l)),transparent 0 58%,#24212F 0 calc(58% + var(--l)),transparent 0),linear-gradient(150deg,rgba(255,255,255,.6),rgba(255,255,255,.16) 42%,rgba(255,255,255,.42)),linear-gradient(var(--d),var(--g1) 26%,var(--g2) 0 60%,var(--g3) 0)}
+.sk li{--g1:#6D9ADB;--g2:#F0B92F;--g3:#7E68BC}.sk li:nth-child(2){--g1:#EB8A2C;--g2:#3F9A5C;--g3:#6D9ADB}.sk li:nth-child(3){--g1:#7E68BC;--g2:#D2473C;--g3:#F0B92F}.sk li:nth-child(4){--g1:#3F9A5C;--g2:#6D9ADB;--g3:#EB8A2C}
+/* the bar under the beach carries the same pieces along its top */
+.wkc{border-top:8px solid #24212F}.wkc::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-bottom:8px solid #24212F;box-sizing:content-box;background:linear-gradient(90deg,transparent 13%,#24212F 0 calc(13% + 7px),transparent 0 34%,#24212F 0 calc(34% + 7px),transparent 0 47%,#24212F 0 calc(47% + 7px),transparent 0 66%,#24212F 0 calc(66% + 7px),transparent 0 83%,#24212F 0 calc(83% + 7px),transparent 0),linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.1)),linear-gradient(90deg,#6D9ADB 13.5%,#F0B92F 0 34.5%,#D2473C 0 47.5%,#3F9A5C 0 66.5%,#7E68BC 0 83.5%,#EB8A2C 0)}
+.photo .wkc{padding-top:calc(24px + clamp(14px,3svh,28px))}
+@media(max-aspect-ratio:1/1){.skc{padding:7px;gap:7px;--d:90deg;--l:7px}.skc::before{flex:none;height:26px;order:0}.skc>div{order:-1}.skc picture{order:1}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.skc{grid-template-columns:5fr 34px 7fr;padding:6px;gap:6px;--l:6px}}
